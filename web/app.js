@@ -145,9 +145,17 @@
     pw1.focus();
   }
 
+  function authorParts(a, withLabel) {
+    var parts = [];
+    if (a.class) parts.push(withLabel ? "班级：" + a.class : a.class);
+    if (a.name) parts.push(withLabel ? "姓名：" + a.name : a.name);
+    if (a.major) parts.push(withLabel ? "专业：" + a.major : a.major);
+    return parts;
+  }
+
   function authFoot() {
     var a = (state.status && state.status.author) || {};
-    return h("div", { class: "auth-foot", text: "AES-256-GCM · PBKDF2-HMAC-SHA256    " + (a.class || "") + " " + (a.name || "") });
+    return h("div", { class: "auth-foot", text: ["AES-256-GCM · PBKDF2-HMAC-SHA256"].concat(authorParts(a, false)).join("    ") });
   }
 
   var lockTimer = null;
@@ -211,7 +219,7 @@
       ]),
       h("div", { class: "statusbar" }, [
         h("span", { id: "stat-count" }),
-        h("span", { text: "班级：" + a.class + "    姓名：" + a.name + "    专业：" + a.major })
+        h("span", { text: authorParts(a, true).join("    ") })
       ])
     ]);
     mount(shell);
@@ -432,7 +440,7 @@
       h("div", { class: "kv" }, [h("span", { text: "密钥派生" }), h("span", { text: "PBKDF2-HMAC-SHA256，600000 次迭代" })]),
       h("div", { class: "kv" }, [h("span", { text: "空闲自动锁定" }), h("span", { text: Math.round(state.status.idle_seconds / 60) + " 分钟" })]),
       h("div", { class: "kv" }, [h("span", { text: "剪贴板自动清除" }), h("span", { text: CLIP_CLEAR_SECONDS + " 秒" })]),
-      h("div", { class: "kv" }, [h("span", { text: "作者" }), h("span", { id: "about-author", text: a.class + " / " + a.name + " / " + a.major })]),
+      h("div", { class: "kv" }, [h("span", { text: "作者" }), h("span", { id: "about-author", text: authorParts(a, false).join(" / ") || "—" })]),
       h("div", { class: "foot" }, [
         h("button", { class: "btn danger", id: "quit-btn", text: "退出程序", onclick: function () {
           api("POST", "/api/quit", {}).then(function () {

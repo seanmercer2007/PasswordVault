@@ -36,7 +36,7 @@ MIME = {".html": "text/html; charset=utf-8", ".js": "application/javascript; cha
 def load_author():
     """读取作者信息（班级、姓名、专业），显示在“关于”页面。"""
     p = os.path.join(SELF_DIR, "author.json")
-    default = {"class": "XXX", "name": "XXX", "major": "XXX"}
+    default = {"class": "", "name": "", "major": ""}
     try:
         with open(p, "r", encoding="utf-8") as f:
             d = json.load(f)
