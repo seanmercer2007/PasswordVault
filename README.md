@@ -15,6 +15,19 @@
 - **空闲自动锁定**：默认 5 分钟无操作自动上锁，可在设置中调整
 - **单文件打包**：可用 PyInstaller 打成单个 `PasswordVault.exe`，双击运行
 
+## 界面一览
+
+|  |  |
+|---|---|
+| ![口令生成器](docs/screens/12_generator.png) | ![条目详情（口令遮蔽）](docs/screens/13_detail_hidden.png) |
+| 口令生成器 | 条目详情（口令默认遮蔽） |
+| ![按分类筛选](docs/screens/16_category.png) | ![编辑条目](docs/screens/17_edit.png) |
+| 按分类筛选 | 编辑条目 |
+| ![设置与安全参数](docs/screens/19_settings_full.png) | ![连续输错后临时锁定](docs/screens/22_lockout.png) |
+| 设置与安全参数 | 连续输错后临时锁定 |
+
+更多截图见 [docs/screens](docs/screens)。
+
 ## 安全设计
 
 | 威胁 | 对策 |
