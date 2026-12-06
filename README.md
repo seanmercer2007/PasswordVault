@@ -2,6 +2,8 @@
 
 > A local-only password vault: PBKDF2-HMAC-SHA256 (600,000 iterations) key derivation, AES-256-GCM authenticated encryption, loopback-only web UI. No cloud, no account, your data never leaves your machine.
 
+![tests](https://github.com/seanmercer2007/PasswordVault/actions/workflows/tests.yml/badge.svg)
+
 本地运行的口令与机密信息管理工具。所有数据只保存在本机一个加密文件里，不联网、不注册账号、没有服务器——服务只监听 `127.0.0.1`，浏览器打开即用。
 
 ![主界面](docs/screens/04_main.png)
@@ -13,6 +15,7 @@
 - **强度评估**：新建/编辑条目时实时给出主密码与条目口令的强度评级
 - **失败锁定**：连续输错主密码触发冷却锁定，抵御在线暴力尝试
 - **空闲自动锁定**：默认 5 分钟无操作自动上锁，可在设置中调整
+- **加密备份**：可导出/导入加密备份文件，换机或重装后用原主密码即可恢复
 - **单文件打包**：可用 PyInstaller 打成单个 `PasswordVault.exe`，双击运行
 
 ## 界面一览
@@ -66,6 +69,8 @@ python tests/e2e_shots.py                            # 32 个端到端测试（P
 python tests/benchmark.py                            # KDF 性能与抗暴力破解测量
 ```
 
+GitHub Actions 会在每次 push 时自动运行单元/API 测试（状态见仓库顶部徽章）；端到端测试需在本地安装 Playwright 后运行。
+
 ## 结构
 
 ```
@@ -81,7 +86,7 @@ docs/           截图、架构图、测试与性能测量结果
 ## 已知局限与后续计划
 
 - 主密码遗忘无法找回（这是本地加密的固有取舍，不留后门）
-- 计划：导入/导出（加密格式）、条目历史版本、移动端适配
+- 计划：KDF 升级至 Argon2id（文件头已预留 `kdf` 字段）、条目历史版本、移动端适配
 
 ## License
 
